@@ -96,4 +96,34 @@ fn div(dividend: f32, divisor: f32) -> f32 {
 }
 ```
 
+### Closure validator
+Test case allows to customize result validation via `with` keyword. In such scenario user can define a closure that accepts actual value and perform assertion on it. Eg.:
 
+```rust
+#[test_case(2.0 => 0.0)]
+#[test_case(0.0 => with |i: f64| assert!(i.is_nan()))]
+fn test_division(i: f64) -> f64 {
+    0.0 / i
+}
+```
+
+> Currently closure must contain an assertion and return nothing (`()`)
+
+### Function validator
+`using` keyword can be used to specify validation function. Such function can be either a path or an expression returning a closure acceptin single argument of type matching one returned by test. Eg.:
+
+```rust
+fn simple_validate(actual: u64) {
+    assert_eq!(actual, 2)
+}
+
+fn wrapped_pretty_assert(expected: u64) -> impl Fn(u64) {
+    move |actual: u64| { pretty_assertions::assert_eq!(actual, expected) }
+}
+
+#[test_case(2 => using simple_validate)]
+#[test_case(1 => using wrapped_pretty_assert(1))]
+fn pretty_assertions_usage(input: u64) -> u64 {
+    input
+}
+```
