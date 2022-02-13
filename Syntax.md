@@ -182,3 +182,9 @@ fn combinators_with_arrays(a: Vec<u8>) -> Vec<u8> {
     a
 }
 ```
+
+## Comment
+Comment is an optional string literal in the form of `; "text"` at the end of test case expression. Comment currently serves two purposes:
+
+* it provides a description what given test does
+* it allows bypasing [test name generation](TestNames)
