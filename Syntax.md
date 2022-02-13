@@ -63,5 +63,37 @@ fn is_natural(number: i32) -> bool {
 ```
 
 ### Match comparison
+Uses `matches` keyword to compare with non-`Eq` types. Additional `if condition` is allowed, similar to how `match` arms work in the language. Eg.:
+
+```rust
+#[test_case(3 => matches Ok(3))]
+#[test_case(4 => matches Ok(_))]
+#[test_case(5 => matches Ok(v) if v == 8)]
+#[test_case(-1 => matches Err(_))]
+fn fibbonacci(seq_idx: i32) -> Result<i32, ()> {
+    if seq_idx < 0 {
+        Err(())
+    } else if seq_idx < 2 {
+        Ok(1)
+    } else {
+        Ok(fibbonacci(seq_idx - 1).unwrap() + fibonacci(seq_idx - 2).unwrap())
+    }
+}
+```
+
+### Panic validator
+Using `panics` keyword we can test whether tested function panics with expected input. Additional string argument is allowed to compare against thrown error. This validator uses `#[should_panic]` under the hood. String argument is provided via `#[should_panic(expected = #arg)]`. Eg.:
+
+```rust
+#[test_case(2.0, 0.0 => panics)]
+#[test_case(2.0, -0.0 => panics "Division by zero")]
+#[test_case(2.0, 1.0 => 2.0)]
+fn div(dividend: f32, divisor: f32) -> f32 {
+    if abs(divisor) < f32::EPSILON {
+        panic!("Division by zero")
+    }
+    dividend / divisor
+}
+```
 
 
