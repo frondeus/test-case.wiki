@@ -1,6 +1,6 @@
 Test case is small testing framework for rust.
 
-Usage:
+Example:
 
 ```rust
 #[test_case("value" => "expected_result" ; "comment")]
