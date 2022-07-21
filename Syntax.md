@@ -45,7 +45,15 @@ fn sqrt(number: u64) -> u64 {
 }
 ```
 
-> Note that there's currently no way of using `ignore` with *simple* test cases. If it needs to be paired with `-> Result<(), _>` we suggest using `=> ignore matches Ok(())`. More on `matches` later.
+Ignore supports supplying reason as `#[ignore("reason")]` attribute would. Syntax is:
+
+```rust
+#[test_case(_ => ignore["reason"] _)]
+```
+or
+```rust
+#[test_case(_ => inconclusive["reason"] _)]
+```
 
 ## Output matcher
 There's number of syntaxes that can be used for return value validation.
